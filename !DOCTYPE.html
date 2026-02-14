@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Sistema ODEEN - Formalização</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body{
+  background:#eef1f5;
+  padding:30px;
+}
+
+.container{
+  max-width:1200px;
+  margin:auto;
+}
+
+.header{
+  background:#1f2937;
+  color:#fff;
+  padding:20px;
+  border-radius:10px 10px 0 0;
+}
+
+.header h1{
+  font-size:20px;
+  font-weight:500;
+}
+
+.card{
+  background:#fff;
+  padding:25px;
+  border-radius:0 0 10px 10px;
+  box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+
+.grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap:20px;
+  margin-bottom:20px;
+}
+
+label{
+  font-size:13px;
+  font-weight:600;
+  color:#555;
+  display:block;
+  margin-bottom:5px;
+}
+
+input, select, textarea{
+  width:100%;
+  padding:10px;
+  border:1px solid #d1d5db;
+  border-radius:6px;
+  font-size:14px;
+}
+
+input:focus, select:focus, textarea:focus{
+  border-color:#2563eb;
+  outline:none;
+}
+
+textarea{
+  height:300px;
+  resize:none;
+}
+
+.section{
+  display:none;
+  margin-top:20px;
+  padding:15px;
+  background:#f9fafb;
+  border-radius:8px;
+}
+
+.buttons{
+  display:flex;
+  gap:15px;
+  margin-top:20px;
+}
+
+button{
+  flex:1;
+  padding:12px;
+  border:none;
+  border-radius:6px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.btn-primary{background:#2563eb;color:#fff;}
+.btn-success{background:#16a34a;color:#fff;}
+.btn-primary:hover{background:#1e40af;}
+.btn-success:hover{background:#15803d;}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="header">
+<h1>Sistema de Formalização – ODEEN</h1>
+</div>
+
+<div class="card">
+
+<div class="grid">
+<div>
+<label>Tipo de Formalização</label>
+<select id="tipo" onchange="trocarTipo()">
+<option value="">Selecione</option>
+<option value="rf">Roubo / Furto</option>
+<option value="rv">Retorno Vencido</option>
+<option value="loc">Localização do Veículo</option>
+<option value="hdi">Fechamento HDI</option>
+</select>
+</div>
+
+<div>
+<label>Data</label>
+<input type="date" id="data">
+</div>
+
+<div>
+<label>Hora</label>
+<input type="time" id="hora">
+</div>
+
+<div>
+<label>Placa</label>
+<input id="placa">
+</div>
+
+<div>
+<label>Local da Recuperação</label>
+<input id="local">
+</div>
+</div>
+
+<!-- ================= ROUBO / FURTO ================= -->
+<div id="rf" class="section">
+<div class="grid">
+<div>
+<label>Ocorrência</label>
+<select id="ocorrencia">
+<option>ROUBO</option>
+<option>FURTO</option>
+</select>
+</div>
+
+<div>
+<label>Ficou apreendido?</label>
+<select id="rfApre" onchange="rfToggle()">
+<option>Sim</option>
+<option>Não</option>
+</select>
+</div>
+</div>
+
+<div id="rfSim" class="grid">
+<div><label>Delegacia</label><input id="rfDeleg"></div>
+<div><label>Endereço</label><input id="rfEnd"></div>
+<div><label>Telefone</label><input id="rfTel"></div>
+<div><label>B.O</label><input id="rfBO"></div>
+</div>
+
+<div id="rfNao" class="grid" style="display:none">
+<div><label>Local de Liberação</label><input id="rfLibLocal"></div>
+<div><label>Nome do Responsável</label><input id="rfNome"></div>
+<div><label>CPF</label><input id="rfCPF"></div>
+<div><label>NOC</label><input id="rfNOC"></div>
+</div>
+</div>
+
+<!-- ================= RETORNO VENCIDO ================= -->
+<div id="rv" class="section">
+<div class="grid">
+<div><label>SS</label><input id="rvSS"></div>
+<div><label>Fornecedor / Base</label><input id="rvFornecedor"></div>
+<div><label>Endereço do Fornecedor</label><input id="rvEnd"></div>
+</div>
+</div>
+
+<!-- ================= LOCALIZAÇÃO ================= -->
+<div id="loc" class="section">
+<div class="grid">
+<div>
+<label>Atuação</label>
+<select id="locTipo" onchange="locToggle()">
+<option>APOIO</option>
+<option>GUINCHO</option>
+</select>
+</div>
+</div>
+
+<div id="locGuincho" class="grid" style="display:none">
+<div><label>Nome do Guincho</label><input id="gNome"></div>
+<div><label>Base do Guincho</label><input id="gBase"></div>
+<div>
+<label>Removido com patins?</label>
+<select id="gPatins">
+<option>Sim</option>
+<option>Não</option>
+</select>
+</div>
+</div>
+</div>
+
+<!-- ================= HDI ================= -->
+<div id="hdi" class="section">
+<div class="grid">
+<div>
+<label>Roubo ou Furto</label>
+<select id="hdiTipo">
+<option>ROUBO</option>
+<option>FURTO</option>
+</select>
+</div>
+
+<div>
+<label>Ficou apreendido?</label>
+<select id="hdiApre" onchange="hdiToggle()">
+<option>Sim</option>
+<option>Não</option>
+</select>
+</div>
+</div>
+
+<div id="hdiSim" class="grid">
+<div><label>Pátio / Delegacia</label><input id="hdiDeleg"></div>
+<div><label>Endereço</label><input id="hdiEnd"></div>
+<div><label>Telefone</label><input id="hdiTel"></div>
+<div>
+<label>Tipo de Registro</label>
+<select id="hdiRegistroTipo">
+<option>B.O</option>
+<option>GRV</option>
+<option>NOC</option>
+</select>
+</div>
+<div><label>Número do Registro</label><input id="hdiRegistroNum"></div>
+</div>
+
+<div id="hdiNao" class="grid" style="display:none">
+<div><label>Nome do Proprietário</label><input id="hdiNome"></div>
+<div><label>CPF</label><input id="hdiCPF"></div>
+</div>
+
+<div class="grid">
+<div><label>Apólice</label><input id="hdiApolice"></div>
+<div><label>Sinistro</label><input id="hdiSinistro"></div>
+</div>
+</div>
+
+<div class="buttons">
+<button class="btn-primary" onclick="gerar()">Gerar Formalização</button>
+<button class="btn-success" onclick="copiarTexto()">Copiar Texto</button>
+</div>
+
+<label style="margin-top:20px;">Texto Final</label>
+<textarea id="resultado"></textarea>
+
+</div>
+</div>
+
+<script>
+function trocarTipo(){
+document.querySelectorAll('.section').forEach(s=>s.style.display='none');
+if(tipo.value) document.getElementById(tipo.value).style.display='block';
+}
+
+function rfToggle(){
+rfSim.style.display=rfApre.value=="Sim"?"grid":"none";
+rfNao.style.display=rfApre.value=="Não"?"grid":"none";
+}
+
+function locToggle(){
+locGuincho.style.display=locTipo.value=="GUINCHO"?"grid":"none";
+}
+
+function hdiToggle(){
+hdiSim.style.display=hdiApre.value=="Sim"?"grid":"none";
+hdiNao.style.display=hdiApre.value=="Não"?"grid":"none";
+}
+
+function br(d){
+return new Date(d).toLocaleDateString("pt-BR");
+}
+
+function gerar(){
+let txt=`Equipe ODEEN, no dia ${br(data.value)} às ${hora.value}, `;
+
+if(tipo.value=="rf"){
+txt+=`prosseguiu com a localização e recuperação do veículo de placa ${placa.value}, produto de ${ocorrencia.value}, localizado nas imediações de ${local.value}.`;
+}
+
+if(tipo.value=="rv"){
+txt+=`prosseguiu com a recuperação do veículo ${placa.value}, caso RETORNO VENCIDO, localizado em ${local.value}.`;
+}
+
+if(tipo.value=="loc"){
+txt+=`realizou a LOCALIZAÇÃO do veículo de placa ${placa.value}, em ${local.value}.`;
+}
+
+if(tipo.value=="hdi"){
+txt+=`prosseguiu com a recuperação do veículo ${placa.value}, produto de ${hdiTipo.value}, localizado nas imediações de ${local.value}.`;
+txt+=`\nSINISTRO: ${hdiSinistro.value}\nAPÓLICE: ${hdiApolice.value}`;
+}
+
+txt+=`\n\nDeste caso encerramos com o presente status.`;
+resultado.value=txt;
+}
+
+function copiarTexto(){
+if(!resultado.value){
+alert("Nenhum texto gerado.");
+return;
+}
+navigator.clipboard.writeText(resultado.value);
+alert("Texto copiado com sucesso!");
+}
+</script>
+
+</body>
+</html>
